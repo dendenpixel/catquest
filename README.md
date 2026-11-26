@@ -265,3 +265,11 @@ socketio.run(app, debug=True, port=5001)
 **Windows/Linux** — another process is on 5000. Either kill it or change the port as above.
 ---
 
+## Maintenance note (26 Nov 2026)
+
+I came back to this six months after we submitted it & a clean clone wouldn't start, so I fixed the two things below and left everything else exactly as it was on 17 May 2026.
+
+- `static/more/requirements.txt` was an empty file. Two of us edited it on the last day (I added Flask-WTF, Robert added better-profanity) and the merge left it blank, so I rebuilt it from those two versions in the git history with the same pinned versions we used back then.
+- Two f-strings in `dungeon_sockets.py` (the `defeated_monster` & `left_dungeon` handlers) had double quotes nested inside double quotes, which only Python 3.12 and newer accepts. The inner quotes are single quotes now, the behaviour is the same and it runs on 3.10 and up like the setup steps say.
+
+No game logic, tests or styling changed.

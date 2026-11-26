@@ -53,7 +53,7 @@ def handle_monster_defeat(data):
     payload = {
             "type": "system",
             "from": "Catquest",
-            "text": f"{current_user.username} defeated {data["monster"]}!"
+            "text": f"{current_user.username} defeated {data['monster']}!"
         }
     emit('chatmsg', payload, broadcast=True)
     new_chat = ChatHistory(
@@ -71,7 +71,7 @@ def handle_monster_defeat(data):
     payload = {
             "type": "system",
             "from": "Catquest",
-            "text": f"{current_user.username} left the dungeon with {data["gold"]} gold!"
+            "text": f"{current_user.username} left the dungeon with {data['gold']} gold!"
         }
 
     emit('chatmsg', payload, broadcast=True)
