@@ -1,4 +1,5 @@
 # test_selenium.py
+import os
 import socket
 import unittest
 import threading
@@ -84,7 +85,9 @@ class LoginTest(unittest.TestCase):
         time.sleep(1)
 
         options = webdriver.ChromeOptions()
-        options.add_argument("--headless=new")
+        # Headless by default. Set SHOW_BROWSER=1 to watch the tests in a real Chrome window.
+        if not os.environ.get("SHOW_BROWSER"):
+            options.add_argument("--headless=new")
         options.add_argument("--window-size=1920,1080")
         self.driver = webdriver.Chrome(options=options)
         self.driver.implicitly_wait(3)

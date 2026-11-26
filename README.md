@@ -193,6 +193,25 @@ python -m unittest tests.test_unit
 python -m unittest tests.test_selenium
 ```
 
+The Selenium tests run headless by default. To watch them drive a real Chrome window, set `SHOW_BROWSER=1` first:
+
+**Windows (cmd):**
+```bash
+set SHOW_BROWSER=1
+python -m unittest tests.test_selenium
+```
+
+**Windows (PowerShell):**
+```powershell
+$env:SHOW_BROWSER = "1"
+python -m unittest tests.test_selenium
+```
+
+**Mac/Linux:**
+```bash
+SHOW_BROWSER=1 python3 -m unittest tests.test_selenium
+```
+
 ---
 
 ## Troubleshooting
@@ -267,9 +286,10 @@ socketio.run(app, debug=True, port=5001)
 
 ## Maintenance note (26 Nov 2026)
 
-I came back to this six months after we submitted it & a clean clone wouldn't start, so I fixed the two things below and left everything else exactly as it was on 17 May 2026.
+I came back to this six months after we submitted it & a clean clone wouldn't start, so I fixed the two things below, added one switch to the tests and left everything else exactly as it was on 17 May 2026.
 
 - `static/more/requirements.txt` was an empty file. Two of us edited it on the last day (I added Flask-WTF, Robert added better-profanity) and the merge left it blank, so I rebuilt it from those two versions in the git history with the same pinned versions we used back then.
 - Two f-strings in `dungeon_sockets.py` (the `defeated_monster` & `left_dungeon` handlers) had double quotes nested inside double quotes, which only Python 3.12 and newer accepts. The inner quotes are single quotes now, the behaviour is the same and it runs on 3.10 and up like the setup steps say.
+- The Selenium tests have one new switch. They still run headless by default, but with `SHOW_BROWSER=1` set they open a real Chrome window so the run can be watched.
 
-No game logic, tests or styling changed.
+No game logic or styling changed, and the tests check exactly what they checked before.
